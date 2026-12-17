@@ -1,12 +1,4 @@
-# SyntheticLab – AI-Powered Synthetic Users for Product Research
 
-\<p align="center">   \<a href="[https://synthetic-lab-three.vercel.app](https://synthetic-lab-three.vercel.app)">     \<img src="[https://img.shields.io/badge/🚀\_LIVE_DEMO-Launch_SyntheticLab-7C3AED?style=for-the-badge](https://img.shields.io/badge/🚀_LIVE_DEMO-Launch_SyntheticLab-7C3AED?style=for-the-badge)" alt="Live Demo"/>   \</a>   \<a href="[https://github.com/cse23r01a05cq/SyntheticLab](https://github.com/cse23r01a05cq/SyntheticLab)">     \<img src="[https://img.shields.io/badge/GitHub-Repository-181717?style=for-the-badge&logo=github](https://img.shields.io/badge/GitHub-Repository-181717?style=for-the-badge\&logo=github)" alt="GitHub Repository"/>   \</a>   \<a href="[https://syntheticlab.onrender.com/docs](https://syntheticlab.onrender.com/docs)">     \<img src="[https://img.shields.io/badge/API-Swagger_Docs-009688?style=for-the-badge&logo=fastapi](https://img.shields.io/badge/API-Swagger_Docs-009688?style=for-the-badge\&logo=fastapi)" alt="API Documentation"/>   \</a> \</p>
-
-\<p align="center">   \<strong>Explore product ideas, simulate user interviews, test concepts, and uncover research insights using AI-generated synthetic personas.\</strong> \</p>
-
-\<p align="center">   \<img src="[https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=black](https://img.shields.io/badge/React-19-61DAFB?logo=react\&logoColor=black)" />   \<img src="[https://img.shields.io/badge/TypeScript-5-3178C6?logo=typescript&logoColor=white](https://img.shields.io/badge/TypeScript-5-3178C6?logo=typescript\&logoColor=white)" />   \<img src="[https://img.shields.io/badge/Python-3.11+-3776AB?logo=python&logoColor=white](https://img.shields.io/badge/Python-3.11+-3776AB?logo=python\&logoColor=white)" />   \<img src="[https://img.shields.io/badge/FastAPI-Backend-009688?logo=fastapi&logoColor=white](https://img.shields.io/badge/FastAPI-Backend-009688?logo=fastapi\&logoColor=white)" />   \<img src="[https://img.shields.io/badge/MongoDB-Database-47A248?logo=mongodb&logoColor=white](https://img.shields.io/badge/MongoDB-Database-47A248?logo=mongodb\&logoColor=white)" />   \<img src="[https://img.shields.io/badge/Deployment-Vercel%20%7C%20Render-black](https://img.shields.io/badge/Deployment-Vercel%20%7C%20Render-black)" /> \</p>
-
----
 
 ## 🌐 Live Application
 
