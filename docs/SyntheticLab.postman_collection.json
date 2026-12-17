@@ -1,0 +1,217 @@
+{
+  "info": {
+    "_postman_id": "a6d5e19a-5c1c-4c3f-a8c0-9b7a2f1a0001",
+    "name": "SyntheticLab API v1",
+    "description": "Postman collection for SyntheticLab – AI-Powered Synthetic Users for Product Research.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:8000/api/v1" },
+    { "key": "token", "value": "" },
+    { "key": "projectId", "value": "" },
+    { "key": "personaId", "value": "" },
+    { "key": "interviewId", "value": "" },
+    { "key": "reportId", "value": "" }
+  ],
+  "item": [
+    {
+      "name": "System & Health",
+      "item": [
+        {
+          "name": "Health Check",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/health"
+          }
+        },
+        {
+          "name": "System Info",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/system/info"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Authentication",
+      "item": [
+        {
+          "name": "Register Researcher",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"researcher@syntheticlab.dev\",\n  \"password\": \"StrongPassword123!\",\n  \"full_name\": \"Alex Rivera\",\n  \"role\": \"Product Researcher\",\n  \"organization\": \"Acme Labs\"\n}"
+            },
+            "url": "{{baseUrl}}/auth/register"
+          }
+        },
+        {
+          "name": "Login",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"researcher@syntheticlab.dev\",\n  \"password\": \"StrongPassword123!\"\n}"
+            },
+            "url": "{{baseUrl}}/auth/login"
+          }
+        },
+        {
+          "name": "Current User",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": "{{baseUrl}}/auth/me"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Research Projects",
+      "item": [
+        {
+          "name": "Create Project",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{token}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"project_name\": \"QuickBite Delivery Discovery\",\n  \"product_name\": \"QuickBite\",\n  \"product_description\": \"Neighborhood food delivery app with upfront transparent pricing.\",\n  \"product_category\": \"Food Delivery\",\n  \"target_audience\": \"Students, busy parents, and urban professionals\",\n  \"age_range\": \"20-45\",\n  \"geographic_location\": \"United States\",\n  \"research_objective\": \"Identify checkout friction and pricing expectations.\",\n  \"research_questions\": [\"What problems do you face with existing food delivery apps?\"],\n  \"target_persona_count\": 4\n}"
+            },
+            "url": "{{baseUrl}}/projects"
+          }
+        },
+        {
+          "name": "List Projects",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": "{{baseUrl}}/projects"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Personas, Interviews & Simulations",
+      "item": [
+        {
+          "name": "Generate Personas",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{token}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": { "mode": "raw", "raw": "{\n  \"count\": 4\n}" },
+            "url": "{{baseUrl}}/projects/{{projectId}}/personas/generate"
+          }
+        },
+        {
+          "name": "Start Interview",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{token}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": { "mode": "raw", "raw": "{\n  \"persona_id\": \"{{personaId}}\"\n}" },
+            "url": "{{baseUrl}}/projects/{{projectId}}/interviews"
+          }
+        },
+        {
+          "name": "Send Interview Question",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{token}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"question\": \"What would make you try this product?\"\n}"
+            },
+            "url": "{{baseUrl}}/interviews/{{interviewId}}/messages"
+          }
+        },
+        {
+          "name": "Run Multi-Agent Simulation",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{token}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"question\": \"What is your biggest concern with this service?\",\n  \"persona_ids\": [\"{{personaId}}\"]\n}"
+            },
+            "url": "{{baseUrl}}/projects/{{projectId}}/simulations"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Concept Tests, Analysis, Analytics & Reports",
+      "item": [
+        {
+          "name": "Run Concept Test",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{token}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"concept_title\": \"Zero Hidden Fees Guarantee\",\n  \"target_feature\": \"Upfront total pricing\",\n  \"concept_description\": \"Displays exact taxes and delivery cost on item cards before checkout.\",\n  \"persona_ids\": [\"{{personaId}}\"]\n}"
+            },
+            "url": "{{baseUrl}}/projects/{{projectId}}/concept-tests"
+          }
+        },
+        {
+          "name": "Run AI Research Analysis",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": "{{baseUrl}}/projects/{{projectId}}/analyses"
+          }
+        },
+        {
+          "name": "Get Analytics Overview",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": "{{baseUrl}}/analytics/overview"
+          }
+        },
+        {
+          "name": "Generate Research Report",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{token}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": { "mode": "raw", "raw": "{}" },
+            "url": "{{baseUrl}}/projects/{{projectId}}/reports"
+          }
+        },
+        {
+          "name": "Export Report PDF",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": "{{baseUrl}}/reports/{{reportId}}/pdf"
+          }
+        }
+      ]
+    }
+  ]
+}
