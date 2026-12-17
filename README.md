@@ -389,8 +389,3 @@ Computer Science & Engineering Student | Full Stack Developer
 
 ---
 
-\<p align="center">
-&#x20; \<strong>Built to explore product ideas through AI-powered research simulations.\</strong>
-&#x20; \<br/>
-&#x20; \<a href="[https://synthetic-lab-three.vercel.app](https://synthetic-lab-three.vercel.app)">🚀 Explore SyntheticLab\</a>
-\</p>
